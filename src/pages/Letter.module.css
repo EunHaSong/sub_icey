@@ -178,7 +178,7 @@
   border: none;
   background: none;
   cursor: pointer;
-  padding: 0.5rem;
+  padding: 0 0 0.7rem 0;
 }
 
 .back_icon {
@@ -193,7 +193,7 @@
   font-size: 1.25rem;
   font-style: normal;
   font-weight: 700;
-  line-height: 140%;
+  line-height: 50%;
   letter-spacing: -0.025rem;
 }
 
