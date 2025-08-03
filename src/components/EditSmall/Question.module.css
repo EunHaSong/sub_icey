@@ -8,7 +8,7 @@
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: 1.25rem;
   align-items: center;
   justify-content: center;
   align-self: stretch;
@@ -18,7 +18,8 @@
 .questionCardHeader {
   display: flex;
   flex-direction: row;
-  row-gap: 10px;
+  row-gap: 1.25rem;
+  gap: 1.25rem;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -52,7 +53,7 @@
 .questionDetailSection {
   display: flex;
   flex-direction: column;
-  gap: 1.3125rem;
+  gap: 1.25rem;
   align-items: center;
   justify-content: center;
   align-self: stretch;
@@ -124,7 +125,7 @@
   border-style: solid;
   border-color: #65bc3a;
   border-width: 2px;
-  padding: 0.6875rem 0px 0.6875rem 0px;
+  padding: 0.6875rem 0.8rem;
   display: flex;
   flex-direction: row;
   gap: 0.5rem;

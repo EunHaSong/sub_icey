@@ -32,3 +32,31 @@ body {
   position: relative;
   overflow: hidden;
 }
+
+/* 스크롤바 전체 영역 */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 1vw; /* ← 뷰포트 너비 기준 (1%) */
+  height: 1vw;
+}
+
+/* 스크롤바 막대 (thumb) */
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background-color: rgb(255, 255, 255);
+  border-radius: 9999px;
+  border: 0.25vw solid rgba(0, 0, 0, 0); /* ← padding 느낌 */
+  background-clip: content-box;
+}
+
+/* 스크롤바 트랙 */
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+  background: linear-gradient(
+    120.88deg,
+    rgba(118, 140, 240, 0.5) 0%,
+    rgba(148, 188, 240, 0.5) 23.47%,
+    rgba(181, 208, 253, 0.5) 57.38%,
+    rgba(222, 222, 246, 0.5) 86.25%
+  );
+}
