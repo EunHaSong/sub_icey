@@ -37,6 +37,7 @@ const Promise = ({ team, teamCreateDate, goalDate }) => {
         <EXPromiseCalendar
           teamCreateDate={teamCreateDate}
           goalDate={goalDate}
+          team={team}
         />
       </div>
 

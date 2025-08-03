@@ -2,14 +2,14 @@ import React, { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import st from "./EXPromiseCalendar.module.css";
 
-const EXPromiseCalendar = ({ teamCreateDate, goalDate }) => {
+const EXPromiseCalendar = ({ team, teamCreateDate, goalDate }) => {
   const [currentDate, setCurrentDate] = useState(new Date());
 
   useEffect(() => {
-    if (teamCreateDate) {
-      setCurrentDate(new Date(teamCreateDate));
+    if (team) {
+      setCurrentDate(new Date());
     }
-  }, [teamCreateDate]);
+  }, [team]);
 
   const today = new Date();
   const goal = goalDate ? new Date(goalDate) : null;
@@ -66,7 +66,7 @@ const EXPromiseCalendar = ({ teamCreateDate, goalDate }) => {
 
     const days = [];
 
-    // 이전 달 날짜 채우기 (수정됨)
+    // 이전 달 날짜 채우기
     const prevMonthDate = new Date(year, month, 0);
     const prevMonthDays = prevMonthDate.getDate();
     for (let i = startingDayOfWeek - 1; i >= 0; i--) {
@@ -84,9 +84,10 @@ const EXPromiseCalendar = ({ teamCreateDate, goalDate }) => {
       });
     }
 
-    // 다음 달 날짜 채우기 (총 6주: 42칸)
-    const totalCells = 42;
+    // 총 날짜 셀 수를 35개 (5주 * 7일)로 제한 (6주가 넘는 경우)
+    const totalCells = 35;
     const remainingCells = totalCells - days.length;
+
     for (let day = 1; day <= remainingCells; day++) {
       days.push({
         date: new Date(year, month + 1, day),
@@ -129,7 +130,10 @@ const EXPromiseCalendar = ({ teamCreateDate, goalDate }) => {
         {/* 네비게이션 */}
         <div className={st.navigation}>
           <button
-            onClick={() => navigateMonth(-1)}
+            onClick={(e) => {
+              e.stopPropagation(); // 클릭 이벤트 부모로 전파 막기
+              navigateMonth(-1);
+            }}
             className={st.navButton}
             disabled={!canNavigatePrev()}
           >
@@ -139,7 +143,10 @@ const EXPromiseCalendar = ({ teamCreateDate, goalDate }) => {
             {monthNames[currentDate.getMonth()]}. {currentDate.getFullYear()}
           </div>
           <button
-            onClick={() => navigateMonth(1)}
+            onClick={(e) => {
+              e.stopPropagation(); // 클릭 이벤트 부모로 전파 막기
+              navigateMonth(1);
+            }}
             className={st.navButton}
             disabled={!canNavigateNext()}
           >
