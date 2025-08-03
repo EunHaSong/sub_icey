@@ -18,7 +18,7 @@
 .left_section {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.7rem;
   height: 2.8125rem;
 
   /* 유연하게 늘어나고 줄어들되, 최소 너비 보장 */
@@ -138,5 +138,5 @@
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 140%;
-  letter-spacing: -1px;
+  letter-spacing: 0.0625rem;
 }

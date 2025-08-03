@@ -67,6 +67,7 @@
   align-self: stretch;
   flex-shrink: 0;
   position: relative;
+  gap: 2rem;
 }
 .input_box {
   background: linear-gradient(
